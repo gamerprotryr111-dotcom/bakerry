@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Торты и десерты на заказ | Круглое счастье</title>
+<meta name="description" content="Круглое счастье — кафе-пекарня в Петергофе. Торты и десерты по весу, декор на заказ. Петергофская, 10В. Заказ онлайн на сайте.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Круглое счастье","telephone":"+79117893155",
+"address":{"@type":"PostalAddress","streetAddress":"Петергофская, 10В","addressLocality":"Петергоф","addressCountry":"RU"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:30","closes":"20:00"}]}
+</script>
+<style>
+html{scroll-behavior:smooth}
+.tel{color:var(--ink);text-decoration:none;font-weight:600}
+.logo{font-family:"Pacifico","Georgia",cursive;font-weight:400;font-size:25px;letter-spacing:.01em}
+.hero2{position:relative;overflow:hidden;max-width:none;margin:0;padding:0;min-height:480px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.hero2 .bg{position:absolute;inset:0;display:flex;flex-direction:column}
+.hero2 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,244,245,.92),rgba(244,244,245,.72) 55%,rgba(244,244,245,.38))}
+.row{flex:1;min-height:0;overflow:hidden}
+.track{display:flex;width:max-content;height:100%;animation:m 120s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:150s}
+.track img{height:100%;width:auto;flex:none}
+@keyframes m{to{transform:translateX(-50%)}}
+.inner{position:relative;z-index:1;max-width:1100px;width:100%;margin:0 auto;padding:60px 20px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.inner h1{font-size:clamp(34px,6vw,72px);line-height:1.05;margin:0 0 20px}
+.inner h1 i{color:var(--acc);font-style:normal;font-weight:300}
+.inner p{font-size:18px;max-width:520px;margin:0 0 24px}
+.lg{width:min(300px,34vw);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 40px #0002;flex:none;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+footer#contacts{max-width:none;margin:0;padding:0;background:#d9d9dc;font-size:13px;line-height:1.6}
+.fin{max-width:1100px;margin:0 auto;padding:30px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;align-items:start}
+footer#contacts h2{font-size:16px;margin:0 0 10px}
+footer#contacts p{margin:0 0 8px}
+footer#contacts a{color:inherit}
+.map iframe{width:100%;height:240px;border:0;border-radius:12px;background:#ececee}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.fact em{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.fact h3{margin:6px 0}
+.fact p{margin:0;color:#6b6d72;font-size:15px}
+.ck{position:fixed;left:12px;right:12px;bottom:12px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;z-index:20;font-size:14px}
+.ck a{color:#d0d0d4}
+.req{font-size:14px;color:#6b6d72}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq p{margin:10px 0 0;color:#6b6d72}
+@media(max-width:700px){nav{display:none}.inner{flex-direction:column-reverse;align-items:flex-start}.lg{width:120px}}
+</style>
+</head>
+<body>
+<div class="ck" id="ck">
+  <span>Сайт использует cookie для корректной работы. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</span>
+  <button id="ckb">OK</button>
+</div>
+
+<header>
+<a class="logo" href="index.html">Круглое счастье</a>
+<nav><a href="cakes.html">Торты</a><a href="pies.html">Пироги</a><a href="index.html#about">О нас</a><a href="index.html#delivery">Доставка</a><a href="index.html#contacts">Контакты</a></nav>
+<div class="header-actions"><a class="tel" href="tel:+79117893155" aria-label="Позвонить: +7 (911) 789-31-55">+7 (911) 789-31-55</a></div>
+</header>
+
+<section class="hero2">
+  <div class="bg" aria-hidden="true"><div class="row"><div class="track" id="t1"></div></div><div class="row"><div class="track rev" id="t2"></div></div></div>
+  <div class="inner">
+    <div>
+      <h1>Торты и десерты<br>на заказ</h1>
+      <p>Выберите любимый вкус, укажите вес и добавьте торт в корзину. Детали заказа мы подтвердим по телефону.</p>
+      <a class="btn" href="#menu">Выбрать торт</a>
+    </div>
+    <img class="lg" src="img/logo.jpg" alt="Круглое счастье — кондитерская">
+  </div>
+</section>
+
+
+<section id="about">
+  <h2>О нас</h2>
+  <div class="facts">
+    <div class="fact"><em>01</em><h3>Торты на вес</h3><p>Заказ от 1 кг, дальше шагом по 500 г. Берите столько, сколько нужно на ваш праздник.</p></div>
+    <div class="fact"><em>02</em><h3>Декор на заказ</h3><p>Надписи, цифры, топперы, съедобные картинки и тематические торты для детей и взрослых.</p></div>
+    <div class="fact"><em>03</em><h3>Заказ онлайн</h3><p>Соберите заказ в корзине, а мы свяжемся с вами и подтвердим все детали.</p></div>
+    <div class="fact"><em>04</em><h3>Каждый день</h3><p>Работаем ежедневно с 08:30 до 20:00 по адресу Петергофская, 10В.</p></div>
+  </div>
+</section>
+
+<section id="catalog-choose">
+  <div class="catalog-inner">
+    <h2>Выберите каталог</h2>
+    <p>Торты и пироги находятся в отдельных разделах — так удобнее выбирать и оформлять заказ.</p>
+    <div class="category-grid">
+      <a class="category-card" href="cakes.html">
+        <div class="category-photo"><img src="img/1.jpg" alt="Торты и десерты"></div>
+        <div class="category-copy"><h3>Торты и десерты</h3><p>Торты на заказ, чизкейки, рулеты и капкейки</p></div>
+      </a>
+      <a class="category-card" href="pies.html">
+        <div class="category-photo"><img src="img/pies-header.jpg" alt="Домашние пироги"></div>
+        <div class="category-copy"><h3>Пироги</h3><p>Перейти в отдельный каталог пирогов</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <h2>Доставка и самовывоз</h2>
+  <div class="facts">
+    <div class="fact"><em>01</em><h3>Самовывоз</h3><p>Петергоф, Петергофская, 10В. Ежедневно с 08:30 до 20:00.</p></div>
+    <div class="fact"><em>02</em><h3>Доставка</h3><p>Своей доставки сейчас нет. Отправляем заказы Яндекс.Доставкой за дополнительную плату.</p></div>
+    <div class="fact"><em>03</em><h3>Свой дизайн</h3><p>Опишите идею в комментарии к заказу, а фото-референс пришлите нам в мессенджер.</p></div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как сделать заказ торта?</summary><p>Оставьте заявку на сайте или по телефону. Менеджер уточнит детали.</p></details>
+  <details><summary>Есть ли доставка?</summary><p>Своей доставки на данный момент нет. Мы отправляем заказы Яндекс.Доставкой за дополнительную плату.</p></details>
+  <details><summary>Можно ли забрать самому?</summary><p>Да, вы можете забрать заказ в пекарне. Время выдачи можно обсудить с оператором.</p></details>
+  <details><summary>Какие сроки выполнения заказа?</summary><p>4 дня.</p></details>
+</section>
+
+<footer id="contacts">
+  <div class="fin">
+    <div>
+      <h2>Контакты</h2>
+      <p>Петергоф, Петергофская, 10В<br>Телефон: <a href="tel:+79117893155">+7 (911) 789-31-55</a><br>Работаем: ежедневно, 08:30–20:00</p>
+      <p><a href="https://vk.ru/ks_bakery">Мы ВКонтакте</a> · <a href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%2C%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%D1%81%D0%BA%D0%B0%D1%8F%2C%2010%D0%92">Открыть в Яндекс.Картах</a></p>
+      <p>ИП Яржина Дина Евгеньевна · ИНН 782612465447 · ОГРНИП 319784700368089</p>
+      <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку персональных данных</a></p>
+    </div>
+    <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?mode=search&amp;text=%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%2C%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%D1%81%D0%BA%D0%B0%D1%8F%2C%2010%D0%92&amp;z=16" loading="lazy" title="Карта: Петергофская, 10В, Петергоф"></iframe></div>
+  </div>
+</footer>
+
+
+<script>
+const mk=o=>{let h="";for(let k=0;k<2;k++)for(let i=0;i<24;i++)h+=`<img src="img/${(i+o)%24+1}.jpg" alt="" loading="lazy">`;return h};t1.innerHTML=mk(0);t2.innerHTML=mk(12);
+try{if(localStorage.getItem("ck"))ck.hidden=true}catch(e){}
+ckb.onclick=()=>{ck.hidden=true;try{localStorage.setItem("ck","1")}catch(e){}};
+</script>
+
+</body>
+</html>
