@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пироги на заказ | Круглое счастье</title><meta name="description" content="Сытные и сладкие пироги, комбо-наборы от кафе-пекарни «Круглое счастье» в Петергофе."><link rel="stylesheet" href="style.css">
+<style>
+.pies-hero{max-width:1100px;margin:24px auto 0;padding:0 20px}.pies-hero img{display:block;width:100%;max-height:250px;object-fit:cover;border-radius:18px;background:#fff}
+.menu-wrap{max-width:1100px;margin:0 auto;padding:24px 20px 50px}.menu-lead{margin:0 0 6px;color:#777}.menu-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.menu-group,.combo-group{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.menu-group h2,.combo-group h2{margin:0 0 12px;font-size:22px}
+.menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}.menu-row:last-child{border:0}.menu-name{font-weight:500}
+.menu-prices{display:flex;gap:8px;align-items:center;white-space:nowrap}.price-btn{padding:6px 9px;font-size:13px;border-radius:9px}.price-btn small{display:block;font-size:10px;font-weight:400;opacity:.85}
+.combos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.combo-group{display:flex;flex-direction:column;gap:8px}.combo-group h3{margin:0;font-size:17px}.combo-group p{margin:0;color:#62646a;font-size:14px;white-space:pre-line}
+.combo-price{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.old-price{color:#999;text-decoration:line-through;font-size:13px}
+.cart-box{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.cart-box .row{grid-template-columns:1fr auto auto auto}.pie-form{margin-top:16px}
+@media(max-width:700px){.pies-hero{padding:0 12px;margin-top:14px}.pies-hero img{max-height:150px;object-fit:cover}.menu-wrap{padding:20px 12px 36px}.menu-columns,.combos{grid-template-columns:1fr}.menu-group,.combo-group{padding:14px}.menu-row{grid-template-columns:1fr;gap:6px}.menu-prices{justify-content:flex-start}.price-btn{flex:1}}
+
+/* Исправление мобильной версии каталога пирогов */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { min-width:0; }
+  header {
+    width:100%;
+    max-width:100%;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:8px 12px;
+    padding:10px 14px;
+    position:relative;
+  }
+  header .logo {
+    min-width:0;
+    margin:0;
+    font-size:17px;
+    line-height:1.2;
+    overflow-wrap:normal;
+  }
+  header nav {
+    grid-column:1 / -1;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:7px 15px;
+    min-width:0;
+    width:100%;
+  }
+  header nav a {
+    font-size:14px;
+    white-space:nowrap;
+  }
+  header .header-actions {
+    min-width:0;
+    justify-self:end;
+  }
+  header .tel {
+    display:inline-block;
+    white-space:nowrap;
+    font-size:13px;
+    line-height:1.2;
+    text-decoration:none;
+  }
+  .pies-hero, .menu-wrap, footer {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    margin-left:0;
+    margin-right:0;
+  }
+  .pies-hero { padding:0 12px; }
+  .pies-hero img { width:100%; height:130px; max-height:130px; object-fit:cover; }
+  .menu-wrap { padding:18px 14px 34px; }
+  .menu-columns, .combos {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    gap:14px;
+  }
+  .menu-group, .combo-group {
+    width:100%;
+    min-width:0;
+    padding:14px;
+  }
+  .menu-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    gap:7px;
+  }
+  .menu-name { overflow-wrap:anywhere; }
+  .menu-prices { display:flex; width:100%; gap:8px; }
+  .menu-prices .price-btn { flex:1 1 0; min-width:0; }
+  .catalog-heading { width:100%; align-items:center; gap:10px; }
+  .catalog-heading h1 { font-size:clamp(25px,7vw,32px); }
+  .catalog-heading button { flex:0 0 auto; white-space:nowrap; }
+  .combo-group { overflow-wrap:anywhere; }
+}
+</style></head><body>
+<header><a class="logo" href="index.html">Круглое счастье</a><nav><a href="cakes.html">Торты</a><a href="pies.html">Пироги</a><a href="index.html#about">О нас</a><a href="index.html#delivery">Доставка</a><a href="index.html#contacts">Контакты</a></nav>
+<div class="header-actions"><a class="tel" href="tel:+79117893155" aria-label="Позвонить">+7 (911) 789-31-55</a></div></header>
+<div class="pies-hero"><img src="img/pies-header.jpg" alt="Пироги на заказ"></div>
+<main class="menu-wrap"><p class="menu-lead"><a href="index.html">Главная</a> / Пироги</p><div class="catalog-heading"><h1>Пироги на заказ</h1><button type="button" onclick="document.getElementById('pie-cart').showModal()">Корзина (<span id="pie-cnt">0</span>)</button></div><p class="menu-lead">Цены указаны за 1000 г и 1500 г. Выберите нужный вес, чтобы добавить пирог в корзину.</p>
+<div class="menu-columns"><section class="menu-group"><h2>Сытные пироги</h2><div id="savory"></div></section><section class="menu-group"><h2>Сладкие пироги</h2><div id="sweet"></div></section></div>
+<h2 style="margin:28px 0 12px">Комбо-наборы <small style="font-size:14px;font-weight:500">(пироги по 1000 г)</small></h2><div class="combos" id="combos"></div>
+<dialog id="pie-cart" style="border:0;border-radius:16px;max-width:520px;width:94%;padding:20px"><h2>Ваш заказ</h2><div id="pie-items">Корзина пуста</div><p>Итого: <b id="pie-total">0 ₽</b> <small>(предварительно, цену подтвердит менеджер)</small></p>
+<form id="pie-form" class="pie-form"><input name="name" placeholder="Имя" required><input name="phone" type="tel" placeholder="Телефон" required><label>Дата получения <input name="date" type="date" required></label>
+<select name="delivery" id="pie-delivery"><option>Самовывоз</option><option value="Доставка">Яндекс.Доставка (за доп. плату)</option></select><input name="address" id="pie-address" placeholder="Адрес доставки" hidden><textarea name="comment" placeholder="Комментарий к заказу"></textarea><input name="website" class="hp" tabindex="-1" autocomplete="off">
+<label class="chk"><input type="checkbox" name="consent" required><span>Даю согласие на <a href="consent.html" target="_blank">обработку моих персональных данных</a> в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.</span></label>
+<button>Отправить заказ</button><button type="button" class="ghost" onclick="document.getElementById('pie-cart').close()">Закрыть</button></form></dialog></main><footer id="contacts" style="max-width:1100px;margin:0 auto;padding:24px 20px 40px"><h2>Контакты</h2><p>Петергоф, Петергофская, 10В · <a href="tel:+79117893155">+7 (911) 789-31-55</a></p><p><strong>ИП Яржина Дина Евгеньевна · ИНН 782612465447 · ОГРНИП 319784700368089</strong></p><p><a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку персональных данных</a></p></footer><script src="pies.js"></script></body></html>
