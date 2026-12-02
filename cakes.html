@@ -1,21 +1,80 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Торты и десерты на заказ | Круглое счастье</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Торты и десерты на заказ | Круглое счастье</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== встроенный запасной стиль: цвета те же, что в style.css ===== */
+:root{--acc:#4a4c50;--bg:#f4f4f5;--ink:#26272a;--card:#fff;--line:#e2e2e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.logo{font-weight:700;font-size:20px;color:var(--acc);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(#e9e9eb,var(--bg))}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}
+main,section,footer{max-width:1100px;margin:0 auto;padding:30px 20px}
+footer{text-align:center;color:#6b6d72;font-size:14px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.features div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.features b{color:var(--acc)}
+.catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.catalog-heading h2{margin:0}
+/* сетка и карточки */
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;font-size:14px;color:#6b6d72;flex:1}
+.card small{color:#86888d}
+/* арочное фото */
+.ph{aspect-ratio:1/1.15;border-radius:200px 200px 12px 12px;overflow:hidden;background:linear-gradient(135deg,#ececee,#dcdcdf)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* кнопка Разрез поверх низа арки */
+.cut-btn{background:var(--acc);color:#fff;border:0;padding:4px 14px;border-radius:999px;font-size:12px;cursor:pointer;margin:-14px auto 0;position:relative;z-index:2;font-family:inherit}
+/* фильтры */
+.filters-hint{color:#6b6d72;font-size:14px;margin:14px 0 16px;max-width:720px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.filter-btn{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 18px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.filter-btn:hover{border-color:var(--acc)}
+.filter-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+.filter-btn span{opacity:.55;font-size:12px;margin-left:4px}
+/* калькулятор гостей */
+.calc-wrap{background:#f0f0f2;border-radius:10px;padding:10px 12px;margin-top:6px}
+.calc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.calc-row label{color:#6b6d72}
+.calc-row input{width:72px;padding:6px 8px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+.calc-hint{margin-top:6px;font-size:12px;color:var(--acc);min-height:16px}
+/* счётчик веса */
+.qt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
+.qt button{padding:6px 14px}
+.weight-val{font-weight:600;min-width:52px;text-align:center}
+/* модалка */
+dialog{border:0;border-radius:16px;max-width:460px;width:92%;padding:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0006}
+form{display:grid;gap:10px}
+input,select,textarea{font:inherit;padding:9px;border:1px solid var(--line);border-radius:10px;width:100%}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.chk{display:flex;gap:8px;font-size:14px;align-items:flex-start}
+.chk input{width:auto;margin-top:4px}
+[hidden]{display:none!important}
+.cookie{position:fixed;bottom:14px;left:14px;right:14px;max-width:520px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;z-index:9;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 20px #0002}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.faq summary{font-weight:600;list-style:none}
+.faq summary::before{content:"▸ ";color:var(--acc)}
+.faq details[open] summary::before{content:"▾ "}
+@media(max-width:700px){#grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.card h3{font-size:15px}.card p{font-size:12.5px}}
+</style>
 </head>
 <body>
 
-<!-- Cookie -->
-<div class="cookie" id="cookie">
-  Сайт использует cookie для корректной работы. Подробнее — в
-  <a href="privacy.html">Политике конфиденциальности</a>.
-  <button onclick="this.parentElement.remove()">OK</button>
-</div>
+<div class="cookie">Сайт использует cookie для корректной работы. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>. <button onclick="this.remove()">OK</button></div>
 
-<!-- Навигация -->
 <header>
   <a href="index.html" class="logo">Круглое счастье</a>
   <nav>
@@ -28,15 +87,12 @@
   </nav>
 </header>
 
-<!-- Hero -->
 <section class="hero">
   <h1>Торты и десерты на заказ</h1>
-  <p>Выберите любимый вкус, укажите вес и добавьте торт в корзину.
-     Детали заказа мы подтвердим по телефону.</p>
+  <p>Выберите любимый вкус, укажите вес и добавьте торт в корзину. Детали заказа мы подтвердим по телефону.</p>
   <a href="#menu" class="btn">Выбрать торт</a>
 </section>
 
-<!-- О нас -->
 <section id="about">
   <h2>О нас</h2>
   <div class="features">
@@ -47,42 +103,25 @@
   </div>
 </section>
 
-<!-- Каталог -->
 <section id="menu">
   <div class="catalog-heading">
     <h2>Каталог</h2>
-    <button class="ghost" onclick="document.getElementById('cart').showModal()">
-      Корзина (<span id="cnt">0</span>)
-    </button>
+    <button class="ghost" onclick="document.getElementById('cart').showModal()">Корзина (<span id="cnt">0</span>)</button>
   </div>
 
-  <p class="filters-hint">
-    Цены и состав из нашего каталога ВКонтакте на 1 ноября 2026 года.
-    Наведите на торт или нажмите «Разрез», чтобы заглянуть внутрь.
-  </p>
+  <p class="filters-hint">Цены и состав из нашего каталога ВКонтакте на 1 ноября 2026 года. Наведите на торт или нажмите «Разрез», чтобы заглянуть внутрь.</p>
 
   <div class="filters">
-    <button class="filter-btn active" data-filter="all">
-      Все <span id="count-all">0</span>
-    </button>
-    <button class="filter-btn" data-filter="berry">
-      С ягодами <span id="count-berry">0</span>
-    </button>
-    <button class="filter-btn" data-filter="chocolate">
-      Шоколадные <span id="count-chocolate">0</span>
-    </button>
-    <button class="filter-btn" data-filter="nuts">
-      С орехами <span id="count-nuts">0</span>
-    </button>
-    <button class="filter-btn" data-filter="classic">
-      Классика <span id="count-classic">0</span>
-    </button>
+    <button class="filter-btn active" data-filter="all">Все <span id="count-all">0</span></button>
+    <button class="filter-btn" data-filter="berry">С ягодами <span id="count-berry">0</span></button>
+    <button class="filter-btn" data-filter="chocolate">Шоколадные <span id="count-chocolate">0</span></button>
+    <button class="filter-btn" data-filter="nuts">С орехами <span id="count-nuts">0</span></button>
+    <button class="filter-btn" data-filter="classic">Классика <span id="count-classic">0</span></button>
   </div>
 
-  <div id="grid" class="grid"></div>
+  <div id="grid"></div>
 </section>
 
-<!-- Доставка -->
 <section id="delivery">
   <h2>Доставка и самовывоз</h2>
   <div class="features">
@@ -92,7 +131,6 @@
   </div>
 </section>
 
-<!-- FAQ -->
 <section class="faq">
   <h2>Частые вопросы</h2>
   <details><summary>Как сделать заказ торта?</summary>Оставьте заявку на сайте или по телефону. Менеджер уточнит детали.</details>
@@ -101,32 +139,26 @@
   <details><summary>Какие сроки выполнения заказа?</summary>4 дня.</details>
 </section>
 
-<!-- Контакты -->
 <section id="contacts">
   <h2>Контакты</h2>
   <p>Петергоф, Петергофская, 10В</p>
   <p>Телефон: <a href="tel:+79117893155">+7 (911) 789-31-55</a></p>
   <p>Работаем: ежедневно, 08:30–20:00</p>
-  <p>
-    <a href="https://vk.ru/ks_bakery" target="_blank">Мы ВКонтакте</a> ·
-    <a href="https://yandex.ru/maps/?text=Петергоф, Петергофская, 10В" target="_blank">Яндекс.Карты</a>
-  </p>
+  <p><a href="https://vk.ru/ks_bakery" target="_blank">Мы ВКонтакте</a> · <a href="https://yandex.ru/maps/?text=Петергоф, Петергофская, 10В" target="_blank">Яндекс.Карты</a></p>
 </section>
 
-<!-- Футер -->
 <footer>
   ИП Яржина Дина Евгеньевна · ИНН 782612465447 · ОГРНИП 319784700368089<br>
-  <a href="privacy.html">Политика конфиденциальности</a> ·
-  <a href="consent.html">Согласие на обработку персональных данных</a>
+  <a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку персональных данных</a>
 </footer>
 
-<!-- Модалка корзины -->
 <dialog id="cart">
   <h3>Ваш заказ</h3>
   <div id="items"></div>
-  <p><b>Итого:</b> <span id="total">0 ₽</span> <small>(предварительно)</small></p>
-
+  <p><b>Итого:</b> <span id="total">0 ₽</span> <small>(предварительно, цену подтвердит менеджер)</small></p>
   <form id="f">
+    <label>Имя: <input name="name" required></label>
+    <label>Телефон: <input name="phone" type="tel" required placeholder="+7 (___) ___-__-__"></label>
     <label>Дата получения: <input type="date" name="date" required></label>
     <label>Способ получения:
       <select id="dl" name="delivery" required>
@@ -134,22 +166,11 @@
         <option value="Доставка">Яндекс.Доставка (за доп. плату)</option>
       </select>
     </label>
-    <label id="addr-label" hidden>Адрес доставки:
-      <input type="text" id="addr" name="address" placeholder="Улица, дом, квартира">
-    </label>
-    <label>Фото-пример декора:
-      <input type="file" id="photo-input" name="photo" accept="image/*">
-    </label>
-    <label>Комментарий:
-      <textarea name="comment" rows="3"></textarea>
-    </label>
-    <label class="chk">
-      <input type="checkbox" name="consent" required>
-      Даю согласие на
-      <a href="consent.html" target="_blank">обработку персональных данных</a>
-      в соответствии с
-      <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.
-    </label>
+    <label id="addr-label" hidden>Адрес доставки: <input type="text" id="addr" name="address"></label>
+    <label>Надпись на торте (если нужна): <input name="inscription"></label>
+    <label>Фото-пример декора: <input type="file" id="photo-input" accept="image/*"></label>
+    <label>Комментарий: <textarea name="comment" rows="3"></textarea></label>
+    <label class="chk"><input type="checkbox" name="consent" required> Даю согласие на <a href="consent.html" target="_blank">обработку персональных данных</a> в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.</label>
     <button type="submit" class="btn">Отправить заказ</button>
     <button type="button" class="ghost" onclick="document.getElementById('cart').close()">Закрыть</button>
   </form>
