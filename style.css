@@ -1,116 +1,6 @@
-:root {
-  --bg: #151515;
-  --card-bg: #1e1e1e;
-  --ink: #f0f0f0;
-  --muted: #8a8a8a;
-  --line: #2e2e2e;
-  --acc: #c97b7b;
-  --acc-hover: #e09090;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.5;
-}
-
-a { color: var(--acc); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* Навигация */
-header.nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 24px;
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  z-index: 10;
-}
-.logo {
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--ink);
-  text-decoration: none;
-  margin-right: auto;
-}
-nav { display: flex; gap: 18px; flex-wrap: wrap; }
-nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
-nav a:hover { color: var(--ink); }
-
-/* Кнопки */
-button, .btn {
-  background: var(--acc);
-  color: #fff;
-  border: 0;
-  border-radius: 10px;
-  padding: 10px 18px;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  transition: background .2s;
-}
-button:hover, .btn:hover { background: var(--acc-hover); }
-.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
-.ghost:hover { background: var(--line); }
-
-/* Hero */
-.hero {
-  text-align: center;
-  padding: 80px 20px 60px;
-  background: linear-gradient(180deg, #1e1e1e 0%, var(--bg) 100%);
-}
-.hero h1 {
-  font-size: clamp(32px, 5vw, 52px);
-  margin: 0 0 14px;
-  font-weight: 700;
-}
-.hero p {
-  color: var(--muted);
-  max-width: 600px;
-  margin: 0 auto 24px;
-  font-size: 16px;
-}
-
-/* Секции */
-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 50px 24px;
-}
-section h2 {
-  font-size: 28px;
-  margin: 0 0 20px;
-  font-weight: 700;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-}
-.features div {
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px;
-  font-size: 14px;
-}
-.features b {
-  color: var(--acc);
-  margin-right: 6px;
-}
-
-/* Фильтры */
+/* ===== Фильтры ===== */
 .filters-hint {
-  color: var(--muted);
+  color: #6b6d72;
   font-size: 14px;
   margin: 0 0 20px;
   max-width: 700px;
@@ -119,10 +9,10 @@ section h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 .filter-btn {
-  background: transparent;
+  background: var(--card);
   border: 1px solid var(--line);
   color: var(--ink);
   padding: 9px 20px;
@@ -130,12 +20,16 @@ section h2 {
   font-size: 14px;
   cursor: pointer;
   transition: all .2s;
+  font-family: inherit;
 }
-.filter-btn:hover { border-color: var(--ink); }
+.filter-btn:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
 .filter-btn.active {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--acc);
+  color: #fff;
+  border-color: var(--acc);
 }
 .filter-btn span {
   opacity: .5;
@@ -143,60 +37,22 @@ section h2 {
   margin-left: 4px;
 }
 
-/* Сетка карточек */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 24px;
-}
-
-/* Карточка */
-.card {
-  background: var(--card-bg);
-  border-radius: 16px;
-  padding: 0 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.card h3 {
-  margin: 10px 0 4px;
-  font-size: 16px;
-  font-weight: 600;
-}
-.card p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  flex: 1;
-  line-height: 1.45;
-}
-.portions {
-  color: #666;
-  font-size: 12px;
-  font-weight: 400;
-}
-.price {
-  font-size: 16px;
-  margin-top: 4px;
-}
-
-/* Арочное фото */
-.ph {
+/* ===== Арочное фото ===== */
+.card .ph {
   aspect-ratio: 1 / 1.15;
   border-radius: 200px 200px 0 0;
   overflow: hidden;
-  background: #2a2a2a;
-  margin-top: -1px;
+  background: linear-gradient(135deg, #ececee, #dcdcdf);
+  margin-top: -4px;
 }
-.ph img {
+.card .ph img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* Кнопка "Разрез" */
+/* ===== Кнопка «Разрез» ===== */
 .cut-btn {
   background: var(--acc);
   color: #fff;
@@ -205,16 +61,17 @@ section h2 {
   border-radius: 999px;
   font-size: 12px;
   cursor: pointer;
-  margin: -14px auto 0;
+  margin: -12px auto 0;
   position: relative;
   z-index: 2;
   align-self: center;
+  font-family: inherit;
 }
-.cut-btn:hover { background: var(--acc-hover); }
+.cut-btn:hover { opacity: .85; }
 
-/* Калькулятор гостей */
+/* ===== Калькулятор гостей ===== */
 .calc-wrap {
-  background: #252525;
+  background: #f0f0f2;
   border-radius: 10px;
   padding: 10px 12px;
   margin-top: 8px;
@@ -226,17 +83,18 @@ section h2 {
   flex-wrap: wrap;
   font-size: 13px;
 }
-.calc-row label { color: var(--muted); }
+.calc-row label { color: #6b6d72; }
 .calc-row input {
   width: 70px;
   padding: 6px 8px;
   font-size: 13px;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--card);
   color: var(--ink);
+  font-family: inherit;
 }
-.calc-hint-label { color: #666; font-size: 12px; }
+.calc-hint-label { color: #86888d; font-size: 12px; }
 .calc-hint {
   margin-top: 6px;
   font-size: 12px;
@@ -244,17 +102,10 @@ section h2 {
   min-height: 16px;
 }
 
-/* Контроль веса */
-.weight-ctrl {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 10px;
-}
+/* ===== Кнопки +/- в карточке ===== */
 .btn-sm {
-  background: var(--line);
-  color: var(--ink);
+  background: var(--acc);
+  color: #fff;
   border: none;
   width: 32px;
   height: 32px;
@@ -264,23 +115,19 @@ section h2 {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: inherit;
 }
-.btn-sm:hover { background: #3e3e3e; }
+.btn-sm:hover { opacity: .85; }
 .weight-val {
   font-weight: 600;
   font-size: 15px;
   min-width: 50px;
   text-align: center;
 }
-.add-btn {
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-}
 
-/* FAQ */
+/* ===== FAQ в светлой теме ===== */
 .faq details {
-  background: var(--card-bg);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 14px 18px;
@@ -291,6 +138,7 @@ section h2 {
   font-weight: 600;
   font-size: 15px;
   list-style: none;
+  color: var(--ink);
 }
 .faq summary::before {
   content: "▶ ";
@@ -300,117 +148,17 @@ section h2 {
 }
 .faq details[open] summary::before { content: "▼ "; }
 
-/* Контакты */
-#contacts p { margin: 6px 0; color: var(--muted); }
-#contacts a { color: var(--acc); }
-
-/* Футер */
-footer {
-  text-align: center;
-  padding: 30px 20px;
-  color: #555;
-  font-size: 13px;
-  border-top: 1px solid var(--line);
-  margin-top: 40px;
-}
-footer a { color: #777; }
-
-/* Cookie */
-.cookie {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  max-width: 420px;
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 18px;
-  font-size: 13px;
-  z-index: 100;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
-}
-.cookie a { color: var(--acc); }
-.cookie button {
-  background: var(--acc);
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-/* Модалка корзины */
-dialog {
-  border: 0;
-  border-radius: 16px;
-  max-width: 480px;
-  width: 92%;
-  padding: 24px;
-  background: var(--card-bg);
-  color: var(--ink);
-}
-dialog::backdrop { background: rgba(0,0,0,.7); }
-dialog h3 { margin: 0 0 16px; font-size: 20px; }
-dialog form { display: grid; gap: 12px; }
-dialog label { font-size: 14px; color: var(--muted); display: block; }
-dialog input, dialog select, dialog textarea {
-  font: inherit;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  width: 100%;
-  background: var(--bg);
-  color: var(--ink);
-  margin-top: 4px;
-}
-dialog textarea { min-height: 70px; resize: vertical; }
-dialog .row {
+/* ===== Сетка каталога ===== */
+#grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
 }
-.remove-btn {
-  background: none;
-  border: none;
-  color: var(--acc);
-  cursor: pointer;
-  padding: 0;
-  font-size: 12px;
-}
-.empty-cart { text-align: center; color: var(--muted); padding: 20px 0; }
 
-/* Кнопка корзины */
-.cart-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: var(--acc);
-  color: #fff;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 999px;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(201,123,123,.4);
-  z-index: 50;
-}
-.cart-btn:hover { background: var(--acc-hover); }
-
-/* Адаптив */
+/* ===== Адаптив ===== */
 @media (max-width: 700px) {
-  header.nav { flex-wrap: wrap; padding: 12px 16px; }
-  nav { gap: 12px; }
-  section { padding: 36px 16px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
-  .card h3 { font-size: 14px; }
-  .card p { font-size: 12px; }
-  .hero { padding: 50px 16px 40px; }
+  .filters { gap: 8px; }
+  .filter-btn { padding: 7px 14px; font-size: 13px; }
+  #grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .card .ph { aspect-ratio: 1 / 1.1; }
 }
