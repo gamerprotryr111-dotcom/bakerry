@@ -1,11 +1,46 @@
-<!-- Фильтры -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Торты и десерты на заказ | Круглое счастье</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cookie">
+  Мы используем файлы cookie, чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы соглашаетесь с
+  <a href="privacy.html">политикой обработки данных</a>.
+  <button onclick="this.parentElement.style.display='none'">OK</button>
+</div>
+
+<header>
+  <a href="index.html" class="logo">Круглое счастье</a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="cakes.html">Торты</a>
+    <a href="pies.html">Пироги</a>
+    <a href="index.html#about">О нас</a>
+    <a href="index.html#delivery">Доставка</a>
+    <a href="index.html#contacts">Контакты</a>
+  </nav>
+  <a href="tel:+79117893155" class="phone">+7 (911) 789-31-55</a>
+</header>
+
+<section class="hero">
+  <h1>Торты и десерты на заказ</h1>
+  <p>Выберите любимый вкус, укажите вес и добавьте торт в корзину. Детали заказа мы подтвердим по телефону.</p>
+  <a href="#menu" class="btn">Выбрать торт</a>
+</section>
+
+<!-- Каталог с фильтрами -->
 <section id="menu">
   <h2>Каталог</h2>
   <div id="filters" class="filters"></div>
   <div id="grid" class="grid"></div>
 </section>
 
-<!-- Подбор по гостям -->
+<!-- Подбор веса по гостям -->
 <section class="guests-calc">
   <h3>Не знаете, какой вес взять?</h3>
   <p>Посчитаем за вас: в среднем 150 г торта на гостя.</p>
@@ -14,6 +49,39 @@
   </label>
   <div id="guestsResult" class="guests-result"></div>
 </section>
+
+<!-- Доставка -->
+<section id="delivery">
+  <h2>Доставка и самовывоз</h2>
+  <div class="steps">
+    <div><b>01</b><h3>Самовывоз</h3><p>Петергоф, Петергофская, 10В. Ежедневно с 08:30 до 20:00.</p></div>
+    <div><b>02</b><h3>Доставка</h3><p>Своей доставки сейчас нет. Отправляем заказы Яндекс.Доставкой за дополнительную плату.</p></div>
+    <div><b>03</b><h3>Свой дизайн</h3><p>Опишите идею в комментарии к заказу, а фото-референс пришлите нам в мессенджер или прикрепите ниже.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как сделать заказ торта?</summary><p>Оставьте заявку на сайте или по телефону. Менеджер уточнит детали.</p></details>
+  <details><summary>Есть ли доставка?</summary><p>Своей доставки на данный момент нет. Мы отправляем заказы Яндекс.Доставкой за дополнительную плату.</p></details>
+  <details><summary>Можно ли забрать самому?</summary><p>Да, вы можете забрать заказ в пекарне. Время выдачи можно обсудить с оператором.</p></details>
+  <details><summary>Какие сроки выполнения заказа?</summary><p>4 дня.</p></details>
+</section>
+
+<!-- Контакты -->
+<section id="contacts">
+  <h2>Контакты</h2>
+  <p>Петергоф, Петергофская, 10В</p>
+  <p>Телефон: <a href="tel:+79117893155">+7 (911) 789-31-55</a></p>
+  <p>Работаем: ежедневно, 08:30–20:00</p>
+  <p><a href="https://vk.ru/ks_bakery">Мы ВКонтакте</a> · <a href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%2C%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B3%D0%BE%D1%84%D1%81%D0%BA%D0%B0%D1%8F%2C%2010%D0%92">Открыть в Яндекс.Картах</a></p>
+</section>
+
+<footer>
+  <p>ИП Яржина Дина Евгеньевна · ИНН 782612465447 · ОГРНИП 319784700368089</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="consent.html">Согласие на обработку персональных данных</a></p>
+</footer>
 
 <!-- Корзина -->
 <dialog id="cart">
@@ -33,8 +101,12 @@
     </label>
     <label id="addr" hidden>Адрес доставки <input type="text" name="address"></label>
 
-    <label>Надпись на торте <input type="text" name="inscription" maxlength="80" placeholder="Например: С днём рождения, Маша!"></label>
-    <label>Пожелания по декору <textarea name="comment" rows="3" placeholder="Цвета, тема, фото-референс опишем ниже"></textarea></label>
+    <label>Надпись на торте
+      <input type="text" name="inscription" maxlength="80" placeholder="Например: С днём рождения, Маша!">
+    </label>
+    <label>Пожелания по декору
+      <textarea name="comment" rows="3" placeholder="Цвета, тема, особые пожелания"></textarea>
+    </label>
 
     <label class="photo-label">
       Фото-пример (необязательно, до 5 МБ)
@@ -48,7 +120,7 @@
 
     <label class="consent">
       <input type="checkbox" name="consent" required>
-      Даю согласие на <a href="consent.html" target="_blank">обработку персональных данных</a>
+      Даю согласие на <a href="consent.html" target="_blank">обработку моих персональных данных</a>
       в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.
     </label>
 
@@ -62,3 +134,7 @@
 <button class="cart-btn" onclick="document.getElementById('cart').showModal()">
   Корзина (<span id="cnt">0</span>)
 </button>
+
+<script src="app.js"></script>
+</body>
+</html>
