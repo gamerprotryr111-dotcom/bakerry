@@ -93,3 +93,57 @@ main{position:relative}
 .category-photo{background:#e8e8e8}
 .category-copy h3{color:#292929}
 .category-copy p{color:#707070}
+/* Фильтры */
+.filters-section { margin-bottom: 24px; }
+.filters-hint { color: #888; font-size: 14px; margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter-btn {
+  background: transparent;
+  border: 1px solid #555;
+  color: #ddd;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.filter-btn:hover { border-color: #fff; color: #fff; }
+.filter-btn.active {
+  background: #fff;
+  color: #1a1a1a;
+  border-color: #fff;
+}
+.filter-btn span {
+  opacity: .6;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* Карточка «Свой вариант» */
+.custom-card {
+  border: 1.5px dashed #555;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  min-height: 360px;
+}
+.custom-card .ph { display: none; }
+.custom-ph {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #c97b7b;
+  margin-bottom: 12px;
+}
+.custom-card h3 { margin: 0 0 8px; }
+.custom-card p  { color: #aaa; font-size: 14px; margin: 0 0 16px; }
+.custom-link {
+  color: #c97b7b;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.custom-link:hover { text-decoration: underline; }
