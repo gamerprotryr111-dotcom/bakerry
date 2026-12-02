@@ -1,0 +1,64 @@
+<!-- Фильтры -->
+<section id="menu">
+  <h2>Каталог</h2>
+  <div id="filters" class="filters"></div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<!-- Подбор по гостям -->
+<section class="guests-calc">
+  <h3>Не знаете, какой вес взять?</h3>
+  <p>Посчитаем за вас: в среднем 150 г торта на гостя.</p>
+  <label>Количество гостей:
+    <input type="number" id="guests" min="1" max="200" placeholder="Например, 10">
+  </label>
+  <div id="guestsResult" class="guests-result"></div>
+</section>
+
+<!-- Корзина -->
+<dialog id="cart">
+  <h2>Ваш заказ</h2>
+  <form id="f">
+    <div id="items"></div>
+    <p class="total">Итого: <b id="total">0 ₽</b> <small>(предварительно, цену подтвердит менеджер)</small></p>
+
+    <label>Ваше имя <input type="text" name="name" required></label>
+    <label>Телефон <input type="tel" name="phone" required placeholder="+7 ..."></label>
+    <label>Дата получения <input type="date" name="date" required></label>
+    <label>Получение
+      <select name="delivery" id="dl" required>
+        <option value="Самовывоз">Самовывоз</option>
+        <option value="Яндекс.Доставка">Яндекс.Доставка (за доп. плату)</option>
+      </select>
+    </label>
+    <label id="addr" hidden>Адрес доставки <input type="text" name="address"></label>
+
+    <label>Надпись на торте <input type="text" name="inscription" maxlength="80" placeholder="Например: С днём рождения, Маша!"></label>
+    <label>Пожелания по декору <textarea name="comment" rows="3" placeholder="Цвета, тема, фото-референс опишем ниже"></textarea></label>
+
+    <label class="photo-label">
+      Фото-пример (необязательно, до 5 МБ)
+      <input type="file" id="photo" name="photo" accept="image/*">
+    </label>
+    <div id="photoPreview" class="photo-preview"></div>
+    <div id="photoStatus" class="photo-status"></div>
+
+    <!-- ловушка для ботов -->
+    <input type="text" name="website" hidden>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required>
+      Даю согласие на <a href="consent.html" target="_blank">обработку персональных данных</a>
+      в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>.
+    </label>
+
+    <div class="form-actions">
+      <button type="submit">Отправить заказ</button>
+      <button type="button" onclick="document.getElementById('cart').close()">Закрыть</button>
+    </div>
+  </form>
+</dialog>
+
+<button class="cart-btn" onclick="document.getElementById('cart').showModal()">
+  Корзина (<span id="cnt">0</span>)
+</button>
