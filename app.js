@@ -10,7 +10,7 @@ const P = [
   ["Варенька", 1700, "k", "Ванильный бисквит, крем-чиз со сливками и варёной сгущёнкой, орехи (арахис, грецкий)", 6, null, ["nuts"]],
   ["Пломбир", 1650, "k", "Ванильный бисквит, клубничная начинка, крем как подтаявшее мороженое", 6, null, ["berry"]],
   ["Фисташка-малина", 1750, "k", "Бисквит с фисташковой пастой и миндальной мукой, малина и ежевика, крем-чиз. Украшение ягодами +500 ₽", 6, null, ["berry","nuts"]],
-  ["Фирменный «Круглое счастье»", 1750, "k", "Бисквит с грецкими орехами, крем из белого шоколада и сливок, немного брусники", 6, null, ["berry","nuts"]],
+  ["Круглое Счастье Фирменный", 1750, "k", "Бисквит с грецкими орехами, крем из белого шоколада и сливок, немного брусники", 6, null, ["berry","nuts"]],
   ["Меренговый рулет", 1400, "o", "Нежный меренговый рулет с прослойкой крем-чиз со сливками и ягодами", 0, "1 шт", ["berry"]],
   ["Груша дор блю", 1590, "k", "Шифоновый бисквит, крем с сыром дор блю, кусочки груши, орешки кешью", 6, null, ["nuts"]],
   ["Шоколад-малина", 1700, "k", "Шоколадный бисквит, крем-чиз, прослойка из малины и ежевики. Декор кремом и голубикой, малиной за доплату", 6, null, ["chocolate","berry"]],
@@ -23,7 +23,7 @@ const P = [
   ["Красный бархат с вишней", 1700, "k", "Коржи с какао, прослойка крем-чиз со сливками, вишня", 6, null, ["chocolate","berry"]],
   ["Чизкейк", 1550, "k", "Классический или шоколадный 1550 ₽/кг, черничный 1700 ₽/кг (укажите в комментарии)", 6, null, ["berry","chocolate"]],
   ["Наполеон", 1200, "o", "Коржи из слоёного теста, прослойка из заварного крема со сливками", 0, "1 кг", ["classic"]],
-  ["Сметанник с брусникой", 1700, "k", "Ванильный бисквит, сливочно-сметанный крем, брусника, ганаш из белого шоколада", 6, null, ["berry"]],
+  ["Сметанник с брусникой и белым шоколадом", 1700, "k", "Ванильный бисквит, сливочно-сметанный крем, брусника, ганаш из белого шоколада", 6, null, ["berry"]],
   ["Чёрный лес", 1700, "k", "Шоколадные бисквиты с вишнёвым сиропом, вишнёвое конфи, взбитые сливки", 6, null, ["chocolate","berry","classic"]],
   ["Морковный торт", 1700, "k", "Слегка пряные бисквиты с морковью, изюмом и орехами, крем-чиз со сливками", 6, null, ["nuts"]]
 ];
@@ -56,17 +56,17 @@ function card(p, i) {
   const portions = isWeight ? (p[4] || 6) : 0;
 
   const portionsText = isWeight && portions
-    ? `<br><small class="portions">~${portions} порций в 1 кг</small>` : "";
+    ? `<br><small>~${portions} порций в 1 кг</small>` : "";
 
   let controls = "";
   if (currentVal > 0) {
-    controls = `<div class="weight-ctrl">
+    controls = `<div class="qt">
       <button class="btn-sm" onclick="chg(${i},-1)">−</button>
       <span class="weight-val">${formatVal(currentVal, type)}</span>
       <button class="btn-sm" onclick="chg(${i},1)">+</button>
     </div>`;
   } else {
-    controls = `<button class="btn add-btn" onclick="chg(${i},1)">В корзину</button>`;
+    controls = `<button class="btn" style="width:100%;margin-top:10px" onclick="chg(${i},1)">В корзину</button>`;
   }
 
   let calcHtml = "";
@@ -86,7 +86,7 @@ function card(p, i) {
     <button class="cut-btn">Разрез</button>
     <h3>${p[0]}</h3>
     <p>${p[3]}</p>
-    <b class="price">${R(p[1])}${type==="k"?" / кг":type==="p"?" / шт":""}</b>
+    <b>${R(p[1])}${type==="k"?" / кг":type==="p"?" / шт":""}</b>
     ${portionsText}${calcHtml}${controls}
   </article>`;
 }
@@ -151,10 +151,10 @@ function draw() {
       <div><div style="font-weight:600">${p[0]}</div><small>${label}</small></div>
       <div style="text-align:right">
         <div>${R(itemTotal)}</div>
-        <button type="button" class="remove-btn" onclick="chg(${i},-100)">удалить</button>
+        <button type="button" style="background:none;border:none;color:#c44;cursor:pointer;padding:0;font-size:12px" onclick="chg(${i},-100)">удалить</button>
       </div>
     </div>`;
-  }).join("") || "<p class='empty-cart'>Корзина пуста</p>";
+  }).join("") || "<p style='text-align:center;color:#999'>Корзина пуста</p>";
   $("#total").textContent = R(total());
   $("#cnt").textContent   = ids.length;
 }
